@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psykologi - Læringsnotater</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --paper: #fffdf8;
+      --ink: #1f1b16;
+      --muted: #6b6256;
+      --accent: #0f766e;
+      --accent-2: #c2410c;
+      --line: #e8dcc8;
+      --ok: #166534;
+      --warn: #9a3412;
+      --shadow: 0 8px 24px rgba(31, 27, 22, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 80% 5%, rgba(15, 118, 110, 0.12), transparent 40%),
+        radial-gradient(circle at 10% 20%, rgba(194, 65, 12, 0.10), transparent 35%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(31, 27, 22, 0.02),
+          rgba(31, 27, 22, 0.02) 1px,
+          transparent 1px,
+          transparent 34px
+        ),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      margin: 18px 0 24px;
+      background: linear-gradient(130deg, #fff8eb, #f0fdfa);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.18), transparent 70%);
+    }
+
+    h1, h2, h3 {
+      line-height: 1.2;
+      margin: 0 0 12px;
+      font-family: "Palatino Linotype", "Book Antiqua", serif;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: #134e4a;
+    }
+
+    .lead {
+      max-width: 75ch;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(31, 27, 22, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border-color: var(--line);
+      color: #134e4a;
+    }
+
+    nav {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      margin: 12px 0 18px;
+      background: rgba(255, 253, 248, 0.9);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+
+    nav a {
+      color: #134e4a;
+      text-decoration: none;
+      border: 1px solid #d8cbb6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: #fffaf0;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    main {
+      display: grid;
+      gap: 16px;
+    }
+
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      animation: rise 0.5s ease both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      border-radius: 99px;
+      padding: 3px 9px;
+      margin-bottom: 8px;
+      border: 1px solid #c8d8d6;
+      color: #0f766e;
+      background: #f0fdfa;
+    }
+
+    ul {
+      margin-top: 6px;
+    }
+
+    details {
+      border-top: 1px dashed #d4c8b5;
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #134e4a;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid #eadfce;
+      padding: 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9f1e4;
+    }
+
+    .study-box {
+      border-left: 4px solid var(--accent);
+      background: #ecfeff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .warning-box {
+      border-left: 4px solid var(--accent-2);
+      background: #fff7ed;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .quiz-item {
+      margin-bottom: 12px;
+      border: 1px solid #e7dac5;
+      border-radius: 10px;
+      padding: 10px;
+      background: #fff;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .answer {
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+    }
+
+    .mindmap-layout {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: start;
+    }
+
+    .map-area {
+      position: relative;
+      min-height: 520px;
+      border: 1px solid #dfd0bb;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.14), transparent 47%),
+        radial-gradient(circle at 50% 50%, rgba(194, 65, 12, 0.06), transparent 64%),
+        repeating-radial-gradient(circle at 50% 50%, rgba(15, 118, 110, 0.04), rgba(15, 118, 110, 0.04) 1px, transparent 1px, transparent 28px),
+        #fff;
+      padding: 14px;
+      overflow: hidden;
+    }
+
+    .map-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .map-lines line {
+      stroke: #d5c8b5;
+      stroke-width: 1.5;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .map-lines line.active {
+      stroke: #0f766e;
+      stroke-width: 2.4;
+    }
+
+    .map-core {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 22px;
+      border: 2px solid #0f766e;
+      background: #ecfeff;
+      color: #134e4a;
+      font-weight: 700;
+      padding: 16px 18px;
+      text-align: center;
+      width: 168px;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
+    }
+
+    .map-node {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      transform: translate(-50%, -50%);
+      border: 1px solid #d8cbb6;
+      border-radius: 999px;
+      background: #fffaf0;
+      color: #134e4a;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .map-node:hover {
+      transform: translate(-50%, calc(-50% - 2px));
+      border-color: #0f766e;
+    }
+
+    .map-node.active {
+      background: #ccfbf1;
+      border-color: #0f766e;
+      box-shadow: 0 6px 14px rgba(15, 118, 110, 0.2);
+    }
+
+    .node-1 { --x: 50%; --y: 10%; }
+    .node-2 { --x: 71%; --y: 15%; }
+    .node-3 { --x: 86%; --y: 31%; }
+    .node-4 { --x: 88%; --y: 51%; }
+    .node-5 { --x: 79%; --y: 70%; }
+    .node-6 { --x: 60%; --y: 83%; }
+    .node-7 { --x: 40%; --y: 83%; }
+    .node-8 { --x: 21%; --y: 70%; }
+    .node-9 { --x: 12%; --y: 51%; }
+    .node-10 { --x: 14%; --y: 31%; }
+    .node-11 { --x: 29%; --y: 15%; }
+
+    .mindmap-detail {
+      border: 1px solid #e7dac5;
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px;
+      min-height: 520px;
+    }
+
+    .mindmap-detail h3 {
+      margin-bottom: 6px;
+    }
+
+    .mindmap-detail p {
+      margin: 0 0 8px;
+    }
+
+    .detail-sub {
+      font-size: 0.9rem;
+      color: #6b6256;
+      margin-bottom: 10px;
+    }
+
+    .concept-list {
+      margin: 0 0 10px;
+      padding-left: 18px;
+    }
+
+    .concept-list li {
+      margin-bottom: 4px;
+    }
+
+    .exam-box {
+      border-left: 4px solid #0f766e;
+      background: #f0fdfa;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .mindmap-links {
+      color: #6b6256;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+      padding: 18px 0 8px;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        position: static;
+      }
+
+      .mindmap-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .map-area,
+      .mindmap-detail {
+        min-height: 380px;
+      }
+
+      .map-node {
+        font-size: 0.77rem;
+        padding: 5px 9px;
+      }
+
+      .container {
+        padding: 12px;
+      }
+
+      section {
+        padding: 14px;
+      }
+    }
+
+    @media print {
+      nav,
+      .top-actions,
+      #quiz,
+      footer {
+        display: none;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      section {
+        box-shadow: none;
+        border: 1px solid #ddd;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Psykologi: Læring, hukommelse og perspektiver</h1>
+      <p class="lead">
+        Komplette notater på norsk for psykologi. Siden dekker behaviorisme, kognitiv læring,
+        sosiokulturelle perspektiver, Piaget, vitnepsykologi, persepsjon, motivasjon, biologiske systemer
+        og hvordan du kan studere smart til prøver og eksamen.
+      </p>
+      <div class="top-actions">
+        <a class="btn btn-primary" href="#studieplan">Beste studiemetode</a>
+        <button class="btn btn-secondary" onclick="window.print()">Skriv ut / lagre PDF</button>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#laring">Perspektiver på læring</a>
+      <a href="#hukommelse">Hukommelse</a>
+      <a href="#motivasjon">Motivasjon og mestring</a>
+      <a href="#persepsjon">Persepsjon og kognisjon</a>
+      <a href="#metoder">Vitenskapelige metoder</a>
+      <a href="#biologi">Nerve- og hormonsystem</a>
+      <a href="#begreper">Begrepsbank</a>
+      <a href="#studieplan">Studieteknikk</a>
+      <a href="#tenkekart">Interaktivt tenkekart</a>
+      <a href="#quiz">Egenvurdering</a>
+    </nav>
+
+    <main>
+      <section id="laring">
+        <h2>1. Perspektiver på læring</h2>
+        <div class="grid-2">
+          <article class="card">
+            <span class="tag">Behaviorisme</span>
+            <h3>Klassisk betinging - Pavlov og Watson</h3>
+            <ul>
+              <li><strong>Kjerne:</strong> Læring gjennom assosiasjon mellom stimuli.</li>
+              <li><strong>Pavlov:</strong> Hund lærer å knytte bjellelyd til mat, og begynner å sikle av lyden alene.</li>
+              <li><strong>Begreper:</strong> ubetinget stimulus (mat), ubetinget respons (sikling), betinget stimulus (bjelle), betinget respons (sikling av bjelle).</li>
+              <li><strong>Watson:</strong> Viste at emosjoner (for eksempel frykt) kan læres gjennom klassisk betinging.</li>
+              <li><strong>I skolen:</strong> Elever kan utvikle positive eller negative følelser for fag ut fra erfaringer.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="tag">Behaviorisme</span>
+            <h3>Operant betinging - Skinner og Thorndike</h3>
+            <ul>
+              <li><strong>Kjerne:</strong> Læring skjer gjennom konsekvenser av atferd.</li>
+              <li><strong>Thorndike:</strong> Effekts lov - handlinger med gode konsekvenser gjentas oftere.</li>
+              <li><strong>Skinner:</strong> Forsterkning (belønning) og straff former atferd.</li>
+              <li><strong>Positiv forsterkning:</strong> Noe behagelig legges til (ros, poeng).</li>
+              <li><strong>Negativ forsterkning:</strong> Noe ubehagelig fjernes (slippe ekstraoppgave ved måloppnåelse).</li>
+              <li><strong>Viktig nyanse:</strong> Straff kan stoppe atferd kortsiktig, men lærer ikke alltid ønsket alternativ.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="tag">Kognitivt perspektiv</span>
+            <h3>Kognitiv læring</h3>
+            <ul>
+              <li>Mennesket tolker informasjon aktivt, ikke passivt.</li>
+              <li>Oppmerksomhet, hukommelse, forventninger og strategier styrer læring.</li>
+              <li><strong>Metakognisjon:</strong> å tenke over egen læring (hva kan jeg, hva bør jeg øve på).</li>
+              <li>Forklarer hvorfor to elever kan lære ulikt i samme undervisning.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="tag">Sosiale teorier</span>
+            <h3>Sosiokulturell og sosial læringsteori</h3>
+            <ul>
+              <li><strong>Vygotsky (sosiokulturell):</strong> Læring skjer i samspill med andre, språk er et nøkkelverktøy.</li>
+              <li><strong>Den nærmeste utviklingssonen:</strong> Hva en elev kan klare med støtte.</li>
+              <li><strong>Bandura (sosial læring):</strong> Vi lærer ved observasjon, imitasjon og modellæring.</li>
+              <li><strong>Selvoppfatning:</strong> Tro på egen mestring påvirker innsats og utholdenhet.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="tag">Utviklingspsykologi</span>
+            <h3>Piagets kognitive utviklingsteori</h3>
+            <ul>
+              <li><strong>Sensorisk-motorisk (0-2):</strong> læring via sanser og handling.</li>
+              <li><strong>Preoperasjonell (2-7):</strong> symbolbruk, men egosentrisk tenkning.</li>
+              <li><strong>Konkret-operasjonell (7-11):</strong> logikk om konkrete ting.</li>
+              <li><strong>Formell-operasjonell (11+):</strong> abstrakt og hypotetisk tenkning.</li>
+              <li><strong>Assimilasjon/akkomodasjon:</strong> ny kunnskap passer inn i eksisterende skjema eller endrer skjema.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="tag">Anvendelse</span>
+            <h3>Hva hemmer og fremmer læring?</h3>
+            <ul>
+              <li><strong>Fremmer:</strong> tydelige mål, aktiv gjenhenting, tilbakemelding, pauser, søvn, trygg klassekultur.</li>
+              <li><strong>Hemmer:</strong> passiv lesing, multitasking, stress over tid, lite søvn, urealistiske mål.</li>
+              <li><strong>Refleksjon:</strong> Vurder egne strategier hver uke: Hva fungerte? Hva må endres?</li>
+            </ul>
+          </article>
+        </div>
+
+        <details>
+          <summary>Ekstra fagnotat: Sammenligning av læringsperspektiver</summary>
+          <ul>
+            <li><strong>Behaviorisme:</strong> forklarer hvordan ytre stimuli og konsekvenser former atferd.</li>
+            <li><strong>Kognitivt perspektiv:</strong> forklarer hvordan indre prosesser som oppmerksomhet og tenkning styrer læring.</li>
+            <li><strong>Sosiokulturelt perspektiv:</strong> forklarer hvordan læring er sosial og skjer gjennom språk, kultur og støtte.</li>
+            <li><strong>Piaget:</strong> forklarer hvordan læring henger sammen med kognitiv modning og utviklingsnivå.</li>
+            <li><strong>Drøftingstips:</strong> Bruk minst to perspektiver når du forklarer samme problemstilling i en oppgave.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="hukommelse">
+        <h2>2. Hukommelse</h2>
+        <p>
+          Hukommelse deles ofte i sensorisk hukommelse, korttids-/arbeidsminne og langtidsminne.
+          Informasjon må <strong>kodes</strong>, <strong>lagres</strong> og <strong>hentes fram</strong>.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Delprosess</th>
+                <th>Hva skjer?</th>
+                <th>Hva påvirker?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Koding</td>
+                <td>Informasjon bearbeides (mening, struktur, koblinger).</td>
+                <td>Oppmerksomhet, dybdelæring, forklaring med egne ord.</td>
+              </tr>
+              <tr>
+                <td>Lagring</td>
+                <td>Spor stabiliseres over tid.</td>
+                <td>Repetisjon over tid, søvn, variasjon i øving.</td>
+              </tr>
+              <tr>
+                <td>Henting</td>
+                <td>Kunnskap hentes frem når du trenger den.</td>
+                <td>Test deg selv, bruk spørsmål, eksamensoppgaver.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="warning-box">
+          <strong>Vanlig feil:</strong> "Jeg kjenner igjen stoffet, derfor kan jeg det." Gjenkjenning er ikke det samme som aktiv gjenhenting.
+        </div>
+
+        <details>
+          <summary>Vitnepsykologi (hukommelse i praksis)</summary>
+          <ul>
+            <li>Vitneforklaringer kan påvirkes av ledende spørsmål og forventninger.</li>
+            <li>Hukommelse er rekonstruktiv, ikke et perfekt videoopptak.</li>
+            <li>Stress, tidspress og etterinformasjon kan gi feilminner.</li>
+            <li>Kildekritikk og metode er avgjorende i vurdering av vitneutsagn.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Ekstra begreper i hukommelse</summary>
+          <ul>
+            <li><strong>Arbeidsminne:</strong> holder og bearbeider informasjon her og nå, men har begrenset kapasitet.</li>
+            <li><strong>Chunking:</strong> å gruppere informasjon i meningsfulle enheter for bedre lagring.</li>
+            <li><strong>Semantisk minne:</strong> fakta og begreper (for eksempel teorier i psykologi).</li>
+            <li><strong>Episodisk minne:</strong> personlige hendelser med tid og sted.</li>
+            <li><strong>Proaktiv interferens:</strong> gammel kunnskap forstyrrer ny læring.</li>
+            <li><strong>Retroaktiv interferens:</strong> ny kunnskap forstyrrer gammel læring.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="motivasjon">
+        <h2>3. Sammenheng mellom motivasjon, mestring og læring</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Motivasjon</h3>
+            <ul>
+              <li><strong>Indre motivasjon:</strong> interesse, mening, nysgjerrighet.</li>
+              <li><strong>Ytre motivasjon:</strong> karakterer, belønning, press utenfra.</li>
+              <li>Indre motivasjon gir ofte mer utholdende læring.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Mestring</h3>
+            <ul>
+              <li>Mestringsforventning (self-efficacy) styrer innsats og utholdenhet.</li>
+              <li>Små seire bygger tro på egen kompetanse.</li>
+              <li>Prosessorienterte tilbakemeldinger fungerer bedre enn "du er smart".</li>
+            </ul>
+          </article>
+        </div>
+        <div class="study-box">
+          <strong>Hovedpoeng:</strong> Motivasjon gir startkraft, mestring gir drivkraft videre, og læring blir sterkest når elever opplever framgang gjennom målrettet innsats.
+        </div>
+
+        <details>
+          <summary>Ekstra notat: Hvorfor faller motivasjon?</summary>
+          <ul>
+            <li>For vanskelige eller for lette oppgaver kan redusere innsats.</li>
+            <li>Utydelige mål gjør det vanskelig å kjenne progresjon.</li>
+            <li>Mangel på konkrete tilbakemeldinger svekker mestringstro.</li>
+            <li>Langvarig stress kan flytte fokus fra læring til overlevelsesmodus.</li>
+            <li>God strategi: del store mål i små delmål med rask evaluering.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="persepsjon">
+        <h2>4. Persepsjon og kognisjon</h2>
+        <ul>
+          <li><strong>Persepsjon:</strong> Hvordan hjernen organiserer og tolker sanseinntrykk.</li>
+          <li><strong>Kognisjon:</strong> mentale prosesser som tenkning, problemlosing, språk og beslutninger.</li>
+          <li>Forventninger, erfaringer og kontekst påvirker hva vi "ser" og forstår.</li>
+          <li>Kognitive skjema kan hjelpe oss raskt, men kan også skape fordommer og feiltolkninger.</li>
+        </ul>
+        <details>
+          <summary>Kobling til selvforståelse og omverden</summary>
+          <p>
+            Hvordan vi tolker hendelser påvirker identitet, selvbilde og hvordan vi oppfatter andre mennesker.
+            Derfor er kognitiv bevissthet viktig i psykologi: To personer kan oppleve samme situasjon ulikt.
+          </p>
+        </details>
+
+        <details>
+          <summary>Ekstra begreper i persepsjon og kognisjon</summary>
+          <ul>
+            <li><strong>Bottom-up prosessering:</strong> tolkning som starter i sanseinntrykkene.</li>
+            <li><strong>Top-down prosessering:</strong> tolkning påvirket av erfaring, forventning og kontekst.</li>
+            <li><strong>Selektiv oppmerksomhet:</strong> vi velger ut noe informasjon og overser annen.</li>
+            <li><strong>Bekreftelsesbias:</strong> tendens til å søke informasjon som støtter det vi allerede tror.</li>
+            <li><strong>Attribusjon:</strong> hvordan vi forklarer årsaker til egen og andres atferd.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="metoder">
+        <h2>5. Finne, vurdere og sammenligne forklaringer</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tilnærming</th>
+                <th>Styrke</th>
+                <th>Begrensning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eksperiment</td>
+                <td>Kan vise årsak-virkning under kontrollerte forhold.</td>
+                <td>Lavere realisme i naturlige situasjoner.</td>
+              </tr>
+              <tr>
+                <td>Observasjon</td>
+                <td>Gir innsikt i naturlig atferd.</td>
+                <td>Vanskeligere å vite hva som er årsak.</td>
+              </tr>
+              <tr>
+                <td>Intervju / case</td>
+                <td>Dybdeforståelse av opplevelser og mening.</td>
+                <td>Mindre generaliserbarhet.</td>
+              </tr>
+              <tr>
+                <td>Spørreskjema</td>
+                <td>Effektiv datainnsamling fra mange.</td>
+                <td>Kan påvirkes av sosial ønskverdighet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          God faglig drøfting innebærer å sammenligne teorier (for eksempel behaviorisme vs. kognitivt perspektiv)
+          og vurdere hvilke forklaringer som passer best til problemstillingen.
+        </p>
+
+        <details>
+          <summary>Ekstra notat: Kildekritikk i psykologi</summary>
+          <ul>
+            <li>Vurder hvem som er avsender, formål og om kilden er fagfellevurdert.</li>
+            <li>Se etter utvalg, metodefeil og om resultatene kan generaliseres.</li>
+            <li>Skille mellom korrelasjon og kausalitet i funn.</li>
+            <li>Sjekk om flere studier støtter samme konklusjon.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="biologi">
+        <h2>6. Sansesystem, nervesystem og hormonsystem</h2>
+        <ul>
+          <li><strong>Sansesystemet:</strong> registrerer stimuli (syn, hørsel, berøring, lukt, smak) og sender signaler til hjernen.</li>
+          <li><strong>Nervesystemet:</strong> CNS (hjerne/ryggmarg) og PNS (nerver i kroppen) koordinerer reaksjoner og atferd.</li>
+          <li><strong>Hormonsystemet:</strong> kjemiske signalstoffer (for eksempel kortisol og adrenalin) påvirker stress, energi og emosjoner.</li>
+          <li>Systemene virker sammen og danner grunnlaget for tanker, følelser og handlinger.</li>
+        </ul>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Nervesystem - nøkkelbegreper</h3>
+            <ul>
+              <li><strong>Nevron:</strong> nervecelle som sender elektriske/kjemiske signaler.</li>
+              <li><strong>Synapse:</strong> kontaktpunkt mellom nevroner.</li>
+              <li><strong>Nevrotransmittere:</strong> signalstoffer som dopamin og serotonin.</li>
+              <li><strong>Autonomt nervesystem:</strong> styrer blant annet puls, pust og fordøyelse.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Hormonsystem - nøkkelbegreper</h3>
+            <ul>
+              <li><strong>HPA-aksen:</strong> sentral stressrespons mellom hypothalamus, hypofyse og binyrer.</li>
+              <li><strong>Kortisol:</strong> mobiliserer energi ved stress, men kan hemme læring ved høyt nivå over tid.</li>
+              <li><strong>Adrenalin:</strong> gjør kroppen klar for rask handling.</li>
+              <li><strong>Homeostase:</strong> kroppens forsøk på å opprettholde stabil balanse.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="begreper">
+        <h2>7. Begrepsbank for hele kapitlet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Begrep</th>
+                <th>Kort forklaring</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Klassisk betinging</td>
+                <td>Læring ved kobling mellom to stimuli.</td>
+              </tr>
+              <tr>
+                <td>Operant betinging</td>
+                <td>Læring gjennom konsekvenser av atferd.</td>
+              </tr>
+              <tr>
+                <td>Positiv/negativ forsterkning</td>
+                <td>Atferd styrkes ved å legge til noe behagelig eller fjerne noe ubehagelig.</td>
+              </tr>
+              <tr>
+                <td>Metakognisjon</td>
+                <td>Bevissthet om hvordan du selv lærer og tenker.</td>
+              </tr>
+              <tr>
+                <td>Nærmeste utviklingssone</td>
+                <td>Det en elev klarer med støtte, men ikke helt alene enda.</td>
+              </tr>
+              <tr>
+                <td>Modellæring</td>
+                <td>Læring ved observasjon av andres handlinger og konsekvenser.</td>
+              </tr>
+              <tr>
+                <td>Assimilasjon / akkomodasjon</td>
+                <td>Ny kunnskap passer inn i gamle skjema eller endrer skjema.</td>
+              </tr>
+              <tr>
+                <td>Arbeidsminne</td>
+                <td>Midlertidig mental arbeidsflate med begrenset kapasitet.</td>
+              </tr>
+              <tr>
+                <td>Rekonstruktiv hukommelse</td>
+                <td>Minner bygges opp igjen og kan påvirkes av kontekst.</td>
+              </tr>
+              <tr>
+                <td>Self-efficacy</td>
+                <td>Tro på egen evne til å mestre konkrete oppgaver.</td>
+              </tr>
+              <tr>
+                <td>Top-down / bottom-up</td>
+                <td>Persepsjon styrt av forventning versus direkte sanseinformasjon.</td>
+              </tr>
+              <tr>
+                <td>Korrelasjon / kausalitet</td>
+                <td>Sammenheng mellom variabler er ikke alltid det samme som årsak.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="studieplan">
+        <h2>8. Beste metode for a studere dette stoffet</h2>
+        <div class="study-box">
+          <strong>Anbefalt hovedmetode:</strong> Kombiner <strong>spaced repetition</strong> + <strong>active recall</strong> + <strong>interleaving</strong>.
+        </div>
+
+        <ol>
+          <li><strong>Dag 1:</strong> Les ett tema, skriv 5-8 egne sporsmal uten bok.</li>
+          <li><strong>Dag 2:</strong> Test deg selv muntlig/skriftlig pa disse sporsmalene.</li>
+          <li><strong>Dag 4:</strong> Gjenta testen + lag sammenligninger (f.eks. Pavlov vs. Skinner).</li>
+          <li><strong>Dag 7:</strong> Los en mini-prove: forklar begreper og bruk eksempler.</li>
+          <li><strong>Ukentlig:</strong> Reflekter over hva som fungerer for deg, juster strategi.</li>
+        </ol>
+
+        <div class="warning-box">
+          <strong>Unnga:</strong> maratonlesing rett for prove, passiv markering i tekst og multitasking med mobil.
+        </div>
+
+        <details>
+          <summary>Forslag til 45-minutters oktopplegg</summary>
+          <ul>
+            <li>5 min: Repetisjon fra forrige okt.</li>
+            <li>20 min: Ett nytt undertema (f.eks. vitnepsykologi).</li>
+            <li>10 min: Egenforklaring uten notater.</li>
+            <li>10 min: Kort test med 3 drøftingssporsmal.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section id="tenkekart">
+        <h2>9. Interaktivt tenkekart</h2>
+        <p>Klikk pa et tema i kartet for a se definisjon, kjernebegreper og et drøftingssporsmal du kan bruke i muntlig eller skriftlig arbeid.</p>
+        <div class="mindmap-layout">
+          <div class="map-area">
+            <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="50" y1="50" x2="50" y2="10" data-topic="behaviorisme"></line>
+              <line x1="50" y1="50" x2="71" y2="15" data-topic="kognitiv"></line>
+              <line x1="50" y1="50" x2="86" y2="31" data-topic="sosial"></line>
+              <line x1="50" y1="50" x2="88" y2="51" data-topic="piaget"></line>
+              <line x1="50" y1="50" x2="79" y2="70" data-topic="hukommelse"></line>
+              <line x1="50" y1="50" x2="60" y2="83" data-topic="vitne"></line>
+              <line x1="50" y1="50" x2="40" y2="83" data-topic="persepsjon"></line>
+              <line x1="50" y1="50" x2="21" y2="70" data-topic="motivasjon"></line>
+              <line x1="50" y1="50" x2="12" y2="51" data-topic="metoder"></line>
+              <line x1="50" y1="50" x2="14" y2="31" data-topic="biologi"></line>
+              <line x1="50" y1="50" x2="29" y2="15" data-topic="studieteknikk"></line>
+            </svg>
+            <div class="map-core">Psykologi og laering</div>
+            <button class="map-node node-1" data-topic="behaviorisme">Behaviorisme</button>
+            <button class="map-node node-2" data-topic="kognitiv">Kognitiv laering</button>
+            <button class="map-node node-3" data-topic="sosial">Sosial/sosiokulturell</button>
+            <button class="map-node node-4" data-topic="piaget">Piaget</button>
+            <button class="map-node node-5" data-topic="hukommelse">Hukommelse</button>
+            <button class="map-node node-6" data-topic="vitne">Vitnepsykologi</button>
+            <button class="map-node node-7" data-topic="persepsjon">Persepsjon/kognisjon</button>
+            <button class="map-node node-8" data-topic="motivasjon">Motivasjon/mestring</button>
+            <button class="map-node node-9" data-topic="metoder">Vitenskapelige metoder</button>
+            <button class="map-node node-10" data-topic="biologi">Nerve/hormonsystem</button>
+            <button class="map-node node-11" data-topic="studieteknikk">Studieteknikk</button>
+          </div>
+          <aside class="mindmap-detail" id="mindmap-detail">
+            <h3>Velg et tema</h3>
+            <p>Trykk pa en boble i kartet for a vise notater her.</p>
+            <p class="mindmap-links">Tips: Velg to bobler og forklar hvordan de henger sammen med et konkret eksempel fra skole eller hverdagsliv.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="quiz">
+        <h2>10. Egenvurdering: Sjekk hva du kan</h2>
+
+        <div class="quiz-item">
+          <strong>1) Hva er forskjellen pa klassisk og operant betinging?</strong>
+          <button class="btn btn-secondary" data-answer="a1">Vis fasit</button>
+          <div id="a1" class="answer hidden">Klassisk betinging handler om assosiasjon mellom stimuli, mens operant betinging handler om hvordan konsekvenser former atferd.</div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>2) Hvorfor er active recall bedre enn passiv lesing?</strong>
+          <button class="btn btn-secondary" data-answer="a2">Vis fasit</button>
+          <div id="a2" class="answer hidden">Fordi aktiv gjenhenting trener hentingsprosessen i hukommelsen, noe som gir bedre langtidslagring og transfer til prove/eksamen.</div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>3) Hvordan kan motivasjon og mestring forsterke hverandre?</strong>
+          <button class="btn btn-secondary" data-answer="a3">Vis fasit</button>
+          <div id="a3" class="answer hidden">Nar elever opplever mestring, oker troen pa egen kompetanse. Det styrker motivasjon, som igjen gir mer innsats og ny mestring.</div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>4) Hva betyr top-down prosessering i persepsjon?</strong>
+          <button class="btn btn-secondary" data-answer="a4">Vis fasit</button>
+          <div id="a4" class="answer hidden">At tolkningen av sanseinntrykk påvirkes av forventninger, erfaringer og kontekst.</div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>5) Hvorfor er vitneutsagn ikke alltid helt paalitelige?</strong>
+          <button class="btn btn-secondary" data-answer="a5">Vis fasit</button>
+          <div id="a5" class="answer hidden">Fordi hukommelse er rekonstruktiv og kan påvirkes av ledende spørsmål, stress, tidspress og etterinformasjon.</div>
+        </div>
+
+        <div class="quiz-item">
+          <strong>6) Nevn en styrke og en begrensning ved eksperiment.</strong>
+          <button class="btn btn-secondary" data-answer="a6">Vis fasit</button>
+          <div id="a6" class="answer hidden">Styrke: kan vise årsak-virkning. Begrensning: kan ha lavere realisme enn naturlige situasjoner.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Laget som norsk studieside i psykologi. Oppdater notatene med egne eksempler fra timen for best læring.
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("button[data-answer]");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const answerId = button.getAttribute("data-answer");
+        const answer = document.getElementById(answerId);
+        answer.classList.toggle("hidden");
+        button.textContent = answer.classList.contains("hidden") ? "Vis fasit" : "Skjul fasit";
+      });
+    });
+
+    const mindMapData = {
+      behaviorisme: {
+        title: "Behaviorisme",
+        subtitle: "Pavlov, Watson, Skinner, Thorndike",
+        text: "Fokus pa observerbar atferd. Laring forklares med kobling mellom stimuli og konsekvenser av handlinger.",
+        concepts: ["klassisk betinging", "operant betinging", "forsterkning", "slukking"],
+        question: "Hvordan kan en laerer bruke operant betinging uten at belonning blir eneste drivkraft?",
+        links: "Kobles til motivasjon/mestring og studieteknikk via rutiner, tilbakemelding og forsterkning."
+      },
+      kognitiv: {
+        title: "Kognitiv laering",
+        subtitle: "Tenkning, oppmerksomhet, metakognisjon",
+        text: "Laring skjer gjennom aktiv informasjonsbearbeiding. Eleven tolker, organiserer og knytter ny kunnskap til det som allerede er lagret.",
+        concepts: ["metakognisjon", "arbeidsminne", "skjema", "strategibruk"],
+        question: "Hvorfor kan to elever laere ulikt av samme undervisning sett fra et kognitivt perspektiv?",
+        links: "Kobles til hukommelse, persepsjon og studieteknikk som active recall."
+      },
+      sosial: {
+        title: "Sosial og sosiokulturell laering",
+        subtitle: "Bandura og Vygotsky",
+        text: "Laring er sosial: vi laerer gjennom samspill, observasjon, imitasjon og spraklige verktoy i kulturelle kontekster.",
+        concepts: ["modellaring", "naermeste utviklingssone", "stillasbygging", "selvregulering"],
+        question: "Hvordan kan gruppearbeid legge til rette for laering i den naermeste utviklingssonen?",
+        links: "Kobles til motivasjon/mestring, klassemiljo og vurdering for laering."
+      },
+      piaget: {
+        title: "Piagets utviklingsteori",
+        subtitle: "Kognitiv utvikling i stadier",
+        text: "Barns tenkning utvikler seg gjennom stadier, og hva eleven forstar avhenger delvis av kognitiv modenhet.",
+        concepts: ["sensorisk-motorisk", "preoperasjonell", "konkret-operasjonell", "formell-operasjonell"],
+        question: "Hvordan kan undervisning tilpasses overgangen fra konkret til abstrakt tenkning?",
+        links: "Kobles til kognitiv laering og valg av undervisningsmetoder etter alder."
+      },
+      hukommelse: {
+        title: "Hukommelse",
+        subtitle: "Koding, lagring og henting",
+        text: "Hukommelse er ikke et passivt lager, men en aktiv prosess. Hvordan du repeterer avgjor hva som sitter pa lang sikt.",
+        concepts: ["arbeidsminne", "langtidsminne", "chunking", "interferens"],
+        question: "Hvorfor gir jevn repetisjon over tid bedre resultat enn pugging kvelden for prove?",
+        links: "Kobles til studieteknikk, kognitiv laering og vitnepsykologi."
+      },
+      vitne: {
+        title: "Vitnepsykologi",
+        subtitle: "Hukommelse i rettslig praksis",
+        text: "Vitneforklaringer kan inneholde feil fordi minner er rekonstruktive og pavirkes av sporsmalsformulering og etterinformasjon.",
+        concepts: ["ledende sporsmal", "feilminner", "kildeovervaking", "etterinformasjon"],
+        question: "Hvorfor er det viktig hvordan politiet stiller sporsmal i avhor?",
+        links: "Kobles til metodekritikk, persepsjon og stressreaksjoner."
+      },
+      persepsjon: {
+        title: "Persepsjon og kognisjon",
+        subtitle: "Hvordan vi tolker verden",
+        text: "Vi oppfatter ikke virkeligheten helt objektivt. Forventninger, erfaring og kontekst former tolkningen av sanseinntrykk.",
+        concepts: ["top-down", "bottom-up", "selektiv oppmerksomhet", "bekreftelsesbias"],
+        question: "Hvordan kan to personer oppfatte samme situasjon forskjellig?",
+        links: "Kobles til selvforstaelse, vitnepsykologi og sosial kognisjon."
+      },
+      motivasjon: {
+        title: "Motivasjon og mestring",
+        subtitle: "Drivkraft for laering",
+        text: "Indre motivasjon, realistiske delmal og mestringstro styrker innsats og utholdenhet, spesielt ved krevende fagstoff.",
+        concepts: ["indre/ytre motivasjon", "self-efficacy", "mestringsklima", "malsetting"],
+        question: "Hva kan en elev gjore nar motivasjonen faller midt i et langt tema?",
+        links: "Kobles til behaviorisme (forsterkning), sosial stotte og studieplan."
+      },
+      metoder: {
+        title: "Vitenskapelige metoder",
+        subtitle: "Hvordan vi vurderer forklaringer",
+        text: "Psykologifaget bruker ulike metoder. God drøfting krever at du vurderer styrker, begrensninger og forklaringskraft.",
+        concepts: ["eksperiment", "observasjon", "intervju", "korrelasjon/kausalitet"],
+        question: "Nar passer eksperiment bedre enn observasjon for a svare pa en problemstilling?",
+        links: "Kobles til vitnepsykologi, kildekritikk og teori-sammenligning."
+      },
+      biologi: {
+        title: "Nervesystem og hormonsystem",
+        subtitle: "Biologisk grunnlag for atferd",
+        text: "Nerveceller, signalstoffer og hormoner danner et biologisk grunnlag for tanker, emosjoner og handlinger.",
+        concepts: ["nevron", "synapse", "kortisol", "homeostase"],
+        question: "Hvordan kan langvarig stress pa virke laering og hukommelse?",
+        links: "Kobles til motivasjon, emosjoner og persepsjon under stress."
+      },
+      studieteknikk: {
+        title: "Studieteknikk",
+        subtitle: "Fra kunnskap til prestasjon",
+        text: "Effektiv laering krever aktiv gjenhenting, repetisjon over tid og variasjon mellom temaer. Dette bygger robust forstaelse.",
+        concepts: ["active recall", "spaced repetition", "interleaving", "egenvurdering"],
+        question: "Hvordan kan du sette opp en 1-ukes plan som kombinerer repetisjon og testing?",
+        links: "Kobles til alle andre bobler fordi metoden avgjor hvor godt kunnskapen sitter."
+      }
+    };
+
+    const mapNodes = document.querySelectorAll(".map-node");
+    const mapLines = document.querySelectorAll(".map-lines line");
+    const detailEl = document.getElementById("mindmap-detail");
+
+    const renderMindMapDetail = (key) => {
+      const data = mindMapData[key];
+      if (!data) return;
+
+      detailEl.innerHTML = `
+        <h3>${data.title}</h3>
+        <p class="detail-sub">${data.subtitle}</p>
+        <p>${data.text}</p>
+        <ul class="concept-list">${data.concepts.map((item) => `<li><strong>Begrep:</strong> ${item}</li>`).join("")}</ul>
+        <p class="mindmap-links"><strong>Sammenheng:</strong> ${data.links}</p>
+        <div class="exam-box"><strong>Droftingssporsmal:</strong> ${data.question}</div>
+      `;
+    };
+
+    const setActiveMapTopic = (key) => {
+      mapNodes.forEach((item) => {
+        item.classList.toggle("active", item.getAttribute("data-topic") === key);
+      });
+
+      mapLines.forEach((line) => {
+        line.classList.toggle("active", line.getAttribute("data-topic") === key);
+      });
+
+      renderMindMapDetail(key);
+    };
+
+    mapNodes.forEach((node) => {
+      node.addEventListener("click", () => {
+        setActiveMapTopic(node.getAttribute("data-topic"));
+      });
+    });
+
+    setActiveMapTopic("behaviorisme");
+  </script>
+</body>
+</html>
